@@ -1,10 +1,5 @@
 import { showHUD, showToast, Toast } from "@raycast/api";
-import {
-  findAhkPath,
-  isKeybindingsRunning,
-  launchKeybindingsScript,
-  reloadKeybindingsScript,
-} from "./lib/ahk-utils";
+import { findAhkPath, isKeybindingsRunning, launchKeybindingsScript, reloadKeybindingsScript } from "./lib/ahk-utils";
 
 export default async function main() {
   const ahkPath = findAhkPath();

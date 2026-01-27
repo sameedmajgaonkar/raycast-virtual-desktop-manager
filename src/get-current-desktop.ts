@@ -15,13 +15,15 @@ export default async function main() {
   }
 
   const resultPath = path.join(SCRIPTS_DIR, "_vd_result.txt");
-  
+
   // Clean up any existing result file
   try {
     if (fs.existsSync(resultPath)) {
       fs.unlinkSync(resultPath);
     }
-  } catch {}
+  } catch {
+    // Ignore cleanup errors
+  }
 
   const ahkCode = `
 FileAppend VD.getCurrentDesktopNum(), "${resultPath.replace(/\\/g, "\\\\")}"
@@ -32,11 +34,11 @@ FileAppend VD.getCurrentDesktopNum(), "${resultPath.replace(/\\/g, "\\\\")}"
   if (success) {
     try {
       // Small delay to ensure file is written
-      await new Promise(resolve => setTimeout(resolve, 100));
+      await new Promise((resolve) => setTimeout(resolve, 100));
       const result = fs.readFileSync(resultPath, "utf8").trim();
       fs.unlinkSync(resultPath);
       await showHUD(`Current Desktop: ${result}`);
-    } catch (e) {
+    } catch {
       await showHUD("Desktop info retrieved");
     }
   } else {

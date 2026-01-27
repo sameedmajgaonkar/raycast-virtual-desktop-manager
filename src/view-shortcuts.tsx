@@ -75,10 +75,5 @@ const SHORTCUTS_MD = `
 `;
 
 export default function Command() {
-  return (
-    <Detail
-      markdown={SHORTCUTS_MD}
-      navigationTitle="Keyboard Shortcuts"
-    />
-  );
+  return <Detail markdown={SHORTCUTS_MD} navigationTitle="Keyboard Shortcuts" />;
 }

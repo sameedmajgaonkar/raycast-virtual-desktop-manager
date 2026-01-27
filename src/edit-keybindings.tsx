@@ -1,14 +1,4 @@
-import {
-  Action,
-  ActionPanel,
-  Form,
-  Icon,
-  List,
-  showHUD,
-  showToast,
-  Toast,
-  useNavigation,
-} from "@raycast/api";
+import { Action, ActionPanel, Form, Icon, List, showHUD, showToast, Toast, useNavigation } from "@raycast/api";
 import { useEffect, useState } from "react";
 import {
   ALL_KEYBINDINGS,
@@ -115,16 +105,16 @@ export default function Command() {
   }, []);
 
   const getHotkey = (id: string): string => {
-    const kb = userKeybindings.find(k => k.id === id);
-    const config = ALL_KEYBINDINGS.find(c => c.id === id);
+    const kb = userKeybindings.find((k) => k.id === id);
+    const config = ALL_KEYBINDINGS.find((c) => c.id === id);
     return kb?.hotkey ?? config?.defaultHotkey ?? "";
   };
 
   const updateHotkey = (id: string, hotkey: string) => {
-    setUserKeybindings(prev => {
-      const existing = prev.find(k => k.id === id);
+    setUserKeybindings((prev) => {
+      const existing = prev.find((k) => k.id === id);
       if (existing) {
-        return prev.map(k => k.id === id ? { ...k, hotkey } : k);
+        return prev.map((k) => (k.id === id ? { ...k, hotkey } : k));
       }
       return [...prev, { id, hotkey }];
     });
@@ -153,7 +143,7 @@ export default function Command() {
   };
 
   const resetToDefaults = async () => {
-    const defaults = ALL_KEYBINDINGS.map(kb => ({
+    const defaults = ALL_KEYBINDINGS.map((kb) => ({
       id: kb.id,
       hotkey: kb.defaultHotkey,
     }));
@@ -166,14 +156,10 @@ export default function Command() {
   };
 
   // Group by category
-  const categories = [...new Set(ALL_KEYBINDINGS.map(kb => kb.category))];
+  const categories = [...new Set(ALL_KEYBINDINGS.map((kb) => kb.category))];
 
   return (
-    <List
-      isLoading={isLoading}
-      navigationTitle="Edit Keybindings"
-      searchBarPlaceholder="Search commands..."
-    >
+    <List isLoading={isLoading} navigationTitle="Edit Keybindings" searchBarPlaceholder="Search commands...">
       <List.Section title={isRunning ? "✅ Daemon Running" : "⚪ Daemon Stopped"}>
         <List.Item
           icon={Icon.Keyboard}
@@ -188,20 +174,16 @@ export default function Command() {
                 shortcut={{ modifiers: ["cmd"], key: "s" }}
                 onAction={saveAndReload}
               />
-              <Action
-                title="Reset to Defaults"
-                icon={Icon.RotateAntiClockwise}
-                onAction={resetToDefaults}
-              />
+              <Action title="Reset to Defaults" icon={Icon.RotateAntiClockwise} onAction={resetToDefaults} />
               <Action.OpenWith path={KEYBINDINGS_SCRIPT_PATH} title="Open Script File" />
             </ActionPanel>
           }
         />
       </List.Section>
 
-      {categories.map(category => (
+      {categories.map((category) => (
         <List.Section key={category} title={category}>
-          {ALL_KEYBINDINGS.filter(kb => kb.category === category).map(config => {
+          {ALL_KEYBINDINGS.filter((kb) => kb.category === category).map((config) => {
             const hotkey = getHotkey(config.id);
             return (
               <List.Item
@@ -221,7 +203,7 @@ export default function Command() {
                             config={config}
                             currentHotkey={hotkey}
                             onSave={(newHotkey) => updateHotkey(config.id, newHotkey)}
-                          />
+                          />,
                         )
                       }
                     />
@@ -237,11 +219,7 @@ export default function Command() {
                       shortcut={{ modifiers: ["cmd"], key: "s" }}
                       onAction={saveAndReload}
                     />
-                    <Action
-                      title="Reset to Defaults"
-                      icon={Icon.RotateAntiClockwise}
-                      onAction={resetToDefaults}
-                    />
+                    <Action title="Reset to Defaults" icon={Icon.RotateAntiClockwise} onAction={resetToDefaults} />
                   </ActionPanel>
                 }
               />

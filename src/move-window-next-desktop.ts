@@ -14,9 +14,7 @@ export default async function main() {
 
   await closeMainWindow();
 
-  const success = await executeAhkCommand(
-    'VD.goToDesktopNum(VD.MoveWindowToRelativeDesktopNum("A", 1))'
-  );
+  const success = await executeAhkCommand('VD.goToDesktopNum(VD.MoveWindowToRelativeDesktopNum("A", 1))');
 
   if (success) {
     await showHUD("Moved window to next desktop");

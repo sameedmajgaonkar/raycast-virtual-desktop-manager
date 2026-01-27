@@ -84,10 +84,9 @@ export function findAhkPath(): string | null {
  */
 export async function killKeybindingsScript(): Promise<void> {
   try {
-    const { stdout } = await execAsync(
-      `wmic process where "commandline like '%keybindings.ahk%'" get processid`,
-      { encoding: "utf8" }
-    );
+    const { stdout } = await execAsync(`wmic process where "commandline like '%keybindings.ahk%'" get processid`, {
+      encoding: "utf8",
+    });
 
     const pids = stdout
       .split("\n")
@@ -111,10 +110,9 @@ export async function killKeybindingsScript(): Promise<void> {
  */
 export async function isKeybindingsRunning(): Promise<boolean> {
   try {
-    const { stdout } = await execAsync(
-      `wmic process where "commandline like '%keybindings.ahk%'" get processid`,
-      { encoding: "utf8" }
-    );
+    const { stdout } = await execAsync(`wmic process where "commandline like '%keybindings.ahk%'" get processid`, {
+      encoding: "utf8",
+    });
 
     const pids = stdout
       .split("\n")

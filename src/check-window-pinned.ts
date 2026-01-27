@@ -15,12 +15,14 @@ export default async function main() {
   }
 
   const resultPath = path.join(SCRIPTS_DIR, "_vd_result.txt");
-  
+
   try {
     if (fs.existsSync(resultPath)) {
       fs.unlinkSync(resultPath);
     }
-  } catch {}
+  } catch {
+    // Ignore cleanup errors
+  }
 
   const ahkCode = `
 result := VD.IsWindowPinned("A") ? "YES" : "NO"
@@ -31,11 +33,11 @@ FileAppend result, "${resultPath.replace(/\\/g, "\\\\")}"
 
   if (success) {
     try {
-      await new Promise(resolve => setTimeout(resolve, 100));
+      await new Promise((resolve) => setTimeout(resolve, 100));
       const result = fs.readFileSync(resultPath, "utf8").trim();
       fs.unlinkSync(resultPath);
       await showHUD(result === "YES" ? "Window IS pinned ✓" : "Window is NOT pinned");
-    } catch (e) {
+    } catch {
       await showHUD("Pin status checked");
     }
   } else {
